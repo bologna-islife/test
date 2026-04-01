@@ -1,0 +1,56 @@
+---
+- name: managing AD users
+  hosts: windows_servers
+  gather_facts: false
+
+  vars_files:
+    - secrets.yml
+
+  vars:
+    domain1: test
+    domain2: lab
+  tasks:
+    - name: add users to Virginia OU
+      microsoft.ad.user:
+        identity: "{{ item.value.firstname[0] | lower}}{{ item.value.surname | lower}}"
+        firstname: "{{ item.value.firstname }}"
+        surname: "{{ item.value.surname}}"
+        password: "{{ user_temp_password }}"
+        password_expired: true
+        update_password: on_create
+        enabled: "{{ item.value.enabled }}"
+        state: "{{ item.value.state }}"
+        path: "{{ item.value.path }},DC={{ domain1 }},DC={{ domain2 }}"
+        groups:
+          set: "{{ item.value.groups.set}}"
+      with_dict: "{{ VirginiaUsers }}"    
+
+    - name: add users to California OU
+      microsoft.ad.user:
+        identity: "{{ item.value.firstname[0] | lower}}{{ item.value.surname | lower}}"
+        firstname: "{{ item.value.firstname }}"
+        surname: "{{ item.value.surname}}"
+        password: "{{ user_temp_password }}"
+        password_expired: true
+        update_password: on_create
+        enabled: "{{ item.value.enabled }}"
+        state: "{{ item.value.state }}"
+        path: "{{ item.value.path }},DC={{ domain1 }},DC={{ domain2 }}"
+        groups:
+          set: "{{ item.value.groups.set}}"
+      with_dict: "{{ CaliforniaUsers }}"    
+     
+    - name: add users to Florida OU
+      microsoft.ad.user:
+        identity: "{{ item.value.firstname[0] | lower}}{{ item.value.surname | lower}}"
+        firstname: "{{ item.value.firstname }}"
+        surname: "{{ item.value.surname}}"
+        password: "{{ user_temp_password }}"
+        password_expired: true
+        update_password: on_create
+        enabled: "{{ item.value.enabled }}"
+        state: "{{ item.value.state }}"
+        path: "{{ item.value.path }},DC={{ domain1 }},DC={{ domain2 }}"
+        groups:
+          set: "{{ item.value.groups.set}}"
+      with_dict: "{{ FloridaUsers }}"    

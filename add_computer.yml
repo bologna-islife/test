@@ -1,0 +1,10 @@
+---
+- name: prestage a computer
+  hosts: windows_servers
+  tasks:
+    - name: add a computer to the state worksation ou
+      microsoft.ad.computer:
+        name: flws001
+        path: "OU=workstations,OU=Virginia,DC=test,DC=lab"
+        state: present
+        enabled: true 

@@ -1,0 +1,39 @@
+---
+VirginiaUsers:
+  aschmidt:
+    firstname: Anderson
+    surname: Schmidt
+    password: "{{ user_temp_password }}"
+    password_expired: true
+    enabled: true
+    state: present
+    path: OU=Virginia
+    groups:
+      set:
+       - VA_STANDARD_USERS
+
+CaliforniaUsers:
+  gsmith:
+    firstname: Gabriel
+    surname: Smith
+    password: "{{ user_temp_password }}"
+    password_expired: true
+    enabled: true
+    state: present
+    path: OU=California
+    groups:
+      set:
+       - CA_STANDARD_USERS
+
+FloridaUsers:
+  cbukowski:
+    firstname: Charles
+    surname: Bukowski
+    password: "{{ user_temp_password }}"
+    password_expired: true
+    enabled: true
+    state: present
+    path: OU=Florida
+    groups:
+      set:
+       - FL_STANDARD_USERS                 

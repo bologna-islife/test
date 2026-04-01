@@ -1,0 +1,45 @@
+---
+VirginiaWorkStations:
+  vaws002:
+    name: vaws002
+    path: "OU=workstations,OU=Virginia"
+    state: present
+    enabled: true 
+    VirginiaWorkStations:
+  
+  vaws003:
+    name: vaws003
+    path: "OU=workstations,OU=Virginia"
+    state: present
+    enabled: true 
+
+CaliforniaWorkStations:
+  caws002:
+    name: caws002
+    path: "OU=workstations,OU=California"
+    state: present
+    enabled: true 
+    VirginiaWorkStations:
+  
+  caws003:
+    name: caws003
+    path: "OU=workstations,OU=California"
+    state: present
+    enabled: true     
+
+FloridaWorkStations:
+  flws002:
+    name: flws002
+    path: "OU=workstations,OU=Florida"
+    state: present
+    enabled: true 
+    VirginiaWorkStations:
+  
+  flws003:
+    name: flws003
+    path: "OU=workstations,OU=Florida"
+    state: present
+    enabled: true     
+
+    
+

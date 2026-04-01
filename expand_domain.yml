@@ -1,0 +1,15 @@
+---
+- name: expand domain to florida
+  hosts: windows_servers
+  tasks:
+    - name: add the Florida OU
+      microsoft.ad.ou:
+        name: "Florida"
+        path: "DC=test,DC=lab"
+        state: present
+
+    - name: add workstations sub OU
+      microsoft.ad.ou:
+        name: "workstations"
+        path: "OU=Florida,DC=test,DC=lab"
+        state: present 

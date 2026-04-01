@@ -1,0 +1,19 @@
+---
+- name: link gpos to florida
+  hosts: windows_servers
+  tasks:
+    - name: add state GPOS
+      ansible.windows.win_shell: |
+        New-GPLink -Name "desktop-admins-gpo" -Target "OU=Florida,DC=test,DC=lab" -ErrorAction SilentlyContinue
+        New-GPLink -Name "STANDARD_USER_SECURITY" -Target "OU=Florida,DC=test,DC=lab" -ErrorAction SilentlyContinue
+        New-GPLink -Name "REMOTE_ADMINS" -Target "OU=Florida,DC=test,DC=lab" -ErrorAction SilentlyContinue
+    - name: add workstation GPOS
+      ansible.windows.win_shell:
+        New-GPLink -Name "workstation-security-baseline" -Target "OU=workstations,OU=Florida,DC=test,DC=lab" -ErrorAction SilentlyContinue
+      
+      vars:
+        ansible_become: yes
+        ansible_become_method: runas
+        ansible_become_user: TEST\aschmidt-t0
+     
+     

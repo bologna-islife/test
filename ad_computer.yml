@@ -1,0 +1,36 @@
+---
+- name: prestage a computer to the appropriate OU
+  hosts: windows_servers
+  gather_facts: false
+
+  vars:
+    domain1: test
+    domain2: lab
+
+  tasks:
+    - name: add a computer to the Virginia worksation ou
+      microsoft.ad.computer:
+        name: "{{ item.value.name }}"
+        path: "{{ item.value.path }},DC={{ domain1 }},DC={{ domain2 }}"
+        state: "{{ item.value.state }}"
+        enabled: "{{ item.value.enabled }}"
+      with_dict: "{{ VirginiaWorkStations }}"
+
+
+  
+    - name: add a computer to the California worksation ou
+      microsoft.ad.computer:
+        name: "{{ item.value.name }}"
+        path: "{{ item.value.path }},DC={{ domain1 }},DC={{ domain2 }}"
+        state: "{{ item.value.state }}"
+        enabled: "{{ item.value.enabled }}"
+      with_dict: "{{ CaliforniaWorkStations }}"
+
+  
+    - name: add a computer to the Florida worksation ou
+      microsoft.ad.computer:
+        name: "{{ item.value.name }}"
+        path: "{{ item.value.path }},DC={{ domain1 }},DC={{ domain2 }}"
+        state: "{{ item.value.state }}"
+        enabled: "{{ item.value.enabled }}"
+      with_dict: "{{ FloridaWorkStations }}"        
